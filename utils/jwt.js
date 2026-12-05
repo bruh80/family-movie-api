@@ -16,17 +16,7 @@ function getJwtSecret() {
         // Ignore if .env does not exist
     }
 
-    try {
-        const pkg = JSON.parse(
-            fs.readFileSync(path.join(import.meta.dirname, '../package.json'), 'utf-8')
-        );
-        const match = pkg.scripts?.start?.match(/JWT_SECRET=([^\s"']+)/);
-        if (match) {
-            return match[1];
-        }
-    } catch {
-        // Ignore if package.json cannot be read
-    }
+
 
     return 'family-watchlist-secret';
 }
